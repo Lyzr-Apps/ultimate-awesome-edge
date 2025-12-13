@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-01-13T10:00:00.000Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "Customer Query",
+        "nodeCategory": "input",
+        "description": "Customer opens chat and types a question",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "support_agent",
+        "type": "agent",
+        "label": "Customer Support Agent",
+        "nodeCategory": "agent",
+        "description": "Searches knowledge base and generates response",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Response",
+        "nodeCategory": "end",
+        "description": "Agent response displayed in chat",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "support_agent", "label": "User message" },
+      { "source": "support_agent", "target": "output", "label": "Agent response" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693d706b9188cfbc911c86af",
+      "node_id": "support_agent",
+      "name": "Customer Support Agent",
+      "description": "Answers customer queries by searching website knowledge base, maintains conversation context, provides accurate and helpful responses in a friendly tone",
+      "agent_role": "Customer Support Specialist",
+      "agent_goal": "Provide instant, accurate, and helpful answers to customer queries by searching the website knowledge base, maintaining conversation context, and delivering responses in a friendly, professional tone",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "features": ["KNOWLEDGE_BASE", "MEMORY"],
+      "has_knowledge_base": true,
+      "rag_id": "693d705e0a75a31741822340",
+      "rag_name": "customersupportknowledgebaseral9",
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-01-13T10:00:00.000Z"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "693d705e0a75a31741822340",
+      "rag_name": "customersupportknowledgebaseral9",
+      "description": "Website content including documentation, FAQs, product pages, and help articles to answer customer queries",
+      "linked_agent_ids": ["693d706b9188cfbc911c86af"],
+      "created_at": "2025-01-13T10:00:00.000Z"
+    }
+  ]
+}
